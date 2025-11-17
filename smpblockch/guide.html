@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>smpblockch.dev — Fundamentals Guide</title>
+  <meta name="description" content="Blockchain fundamentals with sidebar: consensus, smart contracts, cryptography, and networks."/>
+  <style>
+    :root{--bg:#07090e;--panel:#0b0f15;--border:rgba(255,255,255,0.06);--muted:#9aa3b2;--bright:#e6f0ff;--accent-1:#22d3ee;--accent-2:#a78bfa;--maxw:1200px}
+    body{margin:0;background:var(--bg);color:var(--bright);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial}
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:var(--maxw);margin:0 auto;padding:24px}
+    header{position:sticky;top:0;z-index:20;backdrop-filter:blur(8px);background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));border-bottom:1px solid var(--border);display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 18px}
+    .logo{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent-2),var(--accent-1));color:#081220;font-weight:800}
+    main{display:grid;grid-template-columns:280px 1fr;gap:18px;margin-top:18px}
+    nav.sidebar{position:sticky;top:72px;align-self:start;background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.015));border:1px solid var(--border);border-radius:12px;padding:12px}
+    nav.sidebar a{display:block;color:var(--muted);padding:8px 10px;border-radius:8px}
+    nav.sidebar a:hover{color:var(--bright);background:rgba(255,255,255,0.02)}
+    article{background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.015));border:1px solid var(--border);border-radius:12px;padding:18px}
+    h1{margin:0 0 8px}
+    .small{color:var(--muted)}
+    .video{width:100%;aspect-ratio:16/9;border:none;border-radius:10px}
+    @media (max-width:960px){ main{grid-template-columns:1fr} nav.sidebar{position:static} }
+  </style>
+</head>
+<body>
+  <header>
+    <div style="display:flex;gap:10px;align-items:center">
+      <div class="logo">BC</div>
+      <div><div style="font-weight:800">smpblockch.dev</div><div class="small">Fundamentals</div></div>
+    </div>
+    <div class="small"><a href="index.html">Home</a></div>
+  </header>
+  <div class="wrap">
+    <main>
+      <nav class="sidebar">
+        <a href="#consensus">Consensus</a>
+        <a href="#contracts">Smart Contracts</a>
+        <a href="#crypto">Cryptography</a>
+        <a href="#networks">Networks</a>
+        <a href="#security">Security</a>
+      </nav>
+      <article>
+        <h1>Blockchain Fundamentals</h1>
+        <p class="small">A concise, practical overview with references and a couple of videos.</p>
+
+        <h2 id="consensus">Consensus</h2>
+        <p>Proof‑of‑Work vs Proof‑of‑Stake, BFT, finality, incentive design, and liveness assumptions.</p>
+        <iframe class="video" src="https://www.youtube.com/embed/bBC-nXj3Ng4" title="Blockchain PoW" allowfullscreen></iframe>
+
+        <h2 id="contracts">Smart Contracts</h2>
+        <p>Virtual machines, state model, gas, and upgrade patterns. ERCs and composability.</p>
+        <iframe class="video" src="https://www.youtube.com/embed/gyMwXuJrbJQ" title="Solidity" allowfullscreen></iframe>
+
+        <h2 id="crypto">Cryptography</h2>
+        <p>Hashes, signatures, Merkle trees. ZK proofs for privacy and scalability.</p>
+
+        <h2 id="networks">Networks</h2>
+        <p>Layers, L2 rollups, data availability, validators and sequencers, bridges.</p>
+
+        <h2 id="security">Security</h2>
+        <p>Threat models, audits, key management, MEV, oracle risks, and incident response.</p>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

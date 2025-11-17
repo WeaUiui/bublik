@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>smpblockch.dev — Blockchain, Crypto, DeFi, NFTs</title>
+  <meta name="description" content="smpblockch.dev — A modern, interactive guide to blockchain, cryptocurrencies, NFTs, DeFi and next‑gen transaction technologies. Articles, videos, demos." />
+  <link rel="icon" href="data:,">
+  <style>
+    :root{
+      --bg:#07090e; --panel:#0b0f15; --glass:rgba(255,255,255,0.04); --glass-2:rgba(255,255,255,0.03);
+      --border:rgba(255,255,255,0.06); --muted:#9aa3b2; --bright:#e6f0ff;
+      --accent-1:#22d3ee; --accent-2:#a78bfa; --accent-3:#34d399; --radius:14px; --shadow:0 20px 60px rgba(2,6,23,0.6);
+      --maxw:1200px; --blur:12px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;background:radial-gradient(1100px 380px at 8% 10%,rgba(167,139,250,.08),transparent 12%), radial-gradient(1000px 360px at 92% 90%,rgba(34,211,238,.08),transparent 16%), var(--bg); color:var(--bright); font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; line-height:1.45; overflow-x:hidden;}
+    a{color:inherit; text-decoration:none}
+    img{max-width:100%; display:block}
+
+    /* Header */
+    .site-header{position:fixed; inset:0 0 auto 0; z-index:1000; display:flex; align-items:center; justify-content:space-between; padding:16px 24px; backdrop-filter:blur(8px) saturate(120%); background:linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.015)); border-bottom:1px solid var(--border); transition:box-shadow .35s, transform .35s, background .35s}
+    .site-header.scrolled{box-shadow:var(--shadow); background:linear-gradient(180deg, rgba(10,12,16,0.7), rgba(10,12,16,0.4))}
+    .brand{display:flex; gap:12px; align-items:center; cursor:pointer}
+    .logo{width:44px; height:44px; border-radius:12px; display:grid; place-items:center; font-weight:800; color:#09111d; box-shadow:0 6px 20px rgba(120,85,200,0.2), inset 0 -6px 14px rgba(255,255,255,0.06); background:linear-gradient(135deg, var(--accent-2), var(--accent-1));}
+    .brand .title{font-weight:700; letter-spacing:.2px}
+    .brand .subtitle{font-size:.78rem; color:var(--muted)}
+    nav{display:flex; align-items:center; gap:18px}
+    .menu{display:flex; gap:18px; list-style:none; margin:0; padding:0}
+    .menu a{color:var(--muted); padding:8px 10px; border-radius:10px; transition:color .2s, transform .2s}
+    .menu a:hover{color:var(--bright); transform:translateY(-3px)}
+    .cta{display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius:999px; background:linear-gradient(90deg,var(--accent-1),var(--accent-2)); color:#071025; font-weight:800; border:none; cursor:pointer; box-shadow:0 10px 30px rgba(120,85,200,.25)}
+
+    /* Search mini */
+    .search-mini{display:flex; align-items:center; gap:8px; padding:6px 10px; border-radius:999px; background:var(--glass-2); border:1px solid var(--border)}
+    .search-mini input{background:transparent; border:none; outline:none; color:var(--bright); width:160px}
+
+    /* Hero */
+    .hero{max-width:var(--maxw); margin:120px auto 24px; padding:48px 24px; display:grid; grid-template-columns:1fr 480px; gap:24px; align-items:center}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)); border:1px solid var(--border); padding:32px; border-radius:16px; box-shadow:var(--shadow); position:relative; overflow:hidden}
+    .hero h1{font-size:2.6rem; margin:0 0 10px; letter-spacing:-0.5px; background:linear-gradient(90deg,var(--bright),#cfe9ff); -webkit-background-clip:text; background-clip:text; color:transparent}
+    .hero p.lead{color:var(--muted)}
+    .actions{display:flex; gap:12px; margin-top:16px}
+    .btn-primary{padding:12px 18px; border-radius:12px; background:linear-gradient(90deg,var(--accent-1),var(--accent-2)); color:#071025; font-weight:800; border:none; cursor:pointer}
+    .btn-ghost{padding:10px 14px; border-radius:12px; border:1px solid var(--border); background:transparent; color:var(--bright); cursor:pointer}
+    .badges{display:flex; gap:8px; margin-top:18px}
+    .badge{padding:6px 10px; border-radius:999px; background:linear-gradient(90deg,rgba(110,231,249,0.08),rgba(184,108,255,0.06)); border:1px solid var(--border); color:var(--muted); font-size:.86rem}
+
+    /* Preview */
+    .preview{border-radius:14px; overflow:hidden; background:linear-gradient(180deg,#0a0c12,#0c1016); border:1px solid var(--border); padding:14px; box-shadow:var(--shadow); height:420px; position:relative; display:flex; flex-direction:column; gap:8px}
+    .preview .window-bar{display:flex; align-items:center; gap:8px; padding:6px}
+    .dot{width:12px; height:12px; border-radius:50%; background:#ff5f56}
+    .dot.yellow{background:#ffbd2e}
+    .dot.green{background:#27c93f}
+    .code-area{flex:1; overflow:auto; padding:12px 14px; font-family:ui-monospace,Menlo,Monaco,Consolas,"Roboto Mono",monospace; font-size:13px; color:#cfe9ff}
+    .code-line{white-space:pre; opacity:0.95}
+
+    /* Sections */
+    .section{max-width:var(--maxw); margin:36px auto; padding:36px 24px}
+    .section h2{font-size:1.6rem; margin:0 0 10px}
+    .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.015)); border:1px solid var(--border); padding:16px; border-radius:12px; transition:transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .35s; overflow:hidden}
+    .card:hover{transform:translateY(-8px); box-shadow:0 20px 50px rgba(2,6,23,.6)}
+    .card h3{margin:0 0 6px; font-size:1.05rem}
+    .meta{color:var(--muted); font-size:.85rem; margin-bottom:6px}
+    .tag{display:inline-block; padding:6px 8px; border-radius:8px; background:rgba(255,255,255,0.02); color:var(--muted); font-size:.8rem; margin-right:8px}
+
+    /* Filters */
+    .filters{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px}
+    .filter-btn{padding:8px 12px; border-radius:999px; border:1px solid var(--border); background:transparent; color:var(--muted); cursor:pointer}
+    .filter-btn.active{background:linear-gradient(90deg,var(--accent-1),var(--accent-2)); color:#071025; border:none}
+
+    /* Modal */
+    .modal-backdrop{position:fixed; inset:0; display:none; align-items:center; justify-content:center; background:rgba(3,6,12,0.6); z-index:1500}
+    .modal-backdrop.show{display:flex}
+    .modal{width:min(900px,92%); background:linear-gradient(180deg, rgba(255,255,255,.095), rgba(255,255,255,.095)); border-radius:16px; padding:20px; border:1px solid var(--border); box-shadow:0 30px 90px rgba(2,6,23,.8)}
+    .modal .close{border:none; background:transparent; color:var(--muted); cursor:pointer}
+
+    /* Footer */
+    footer{margin-top:60px; padding:40px 24px; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.02)); border-top:1px solid var(--border)}
+    .footer-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:18px; max-width:var(--maxw); margin:0 auto}
+    .small{font-size:.85rem; color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width:1020px){ .hero{grid-template-columns:1fr 380px} .grid{grid-template-columns:repeat(2,1fr)} .preview{height:360px} }
+    @media (max-width:720px){ .menu{display:none} .hero{grid-template-columns:1fr; margin-top:96px} .grid{grid-template-columns:1fr} .preview{height:300px} }
+
+    /* Animations */
+    @keyframes floaty{0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)}}
+    .float{animation:floaty 6s ease-in-out infinite}
+    .reveal{opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease}
+    .reveal.show{opacity:1; transform:none}
+
+    /* Utilities */
+    .ripple{position:relative; overflow:hidden}
+    .ripple::after{content:""; position:absolute; border-radius:50%; transform:scale(0); opacity:.45; background:radial-gradient(circle, rgba(110,231,249,.25), rgba(184,108,255,0)); pointer-events:none; width:120px; height:120px; left:var(--rx,50%); top:var(--ry,50%); translate:-50% -50%; transition:transform .7s ease, opacity .9s}
+    .ripple.active::after{transform:scale(3); opacity:0}
+    /* limit bg to top area */
+    #bgCanvas{position:fixed; left:0; top:0; right:0; height:420px; z-index:-1; background:transparent}
+  </style>
+</head>
+<body>
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+  <header class="site-header" id="siteHeader">
+    <div class="brand" onclick="scrollToTop()">
+      <div class="logo">BC</div>
+      <div>
+        <div class="title">smpblockch.dev</div>
+        <div class="subtitle">Blockchain • Crypto • DeFi • NFTs</div>
+      </div>
+    </div>
+    <nav>
+      <ul class="menu" id="menuList">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#articles">Articles</a></li>
+        <li><a href="#defi">DeFi</a></li>
+        <li><a href="#nfts">NFTs</a></li>
+        <li><a href="#videos">Videos</a></li>
+        <li><a href="#resources">Resources</a></li>
+      </ul>
+      <div class="search-mini" title="Search articles">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11" cy="11" r="6" stroke="currentColor" stroke-width="1.6"/></svg>
+        <input id="miniSearch" placeholder="Search..." />
+      </div>
+      <button class="cta" id="openDocs">Get Started</button>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-card reveal" data-delay="0">
+      <h1>Блокчейн і криптовалюти — нові рейки фінансів</h1>
+      <p class="lead">Досліджуємо консенсус, смарт‑контракти, NFT, DeFi та нові платіжні рейки. Практичні патерни й інтерактивні демо у сучасному форматі.</p>
+      <div class="actions">
+        <button class="btn-primary ripple" id="openCatalog">Перейти до розділів</button>
+        <a class="btn-ghost ripple" href="guide.html" target="_blank" rel="noopener">Поглиблено: основи</a>
+      </div>
+      <div class="badges">
+        <div class="badge">EVM</div>
+        <div class="badge">Рівень 2</div>
+        <div class="badge">Zero‑Knowledge</div>
+      </div>
+      <div style="height:20px"></div>
+      <div class="card small muted" style="display:flex;gap:12px;align-items:center">
+        <div style="width:48px;height:48px;border-radius:10px;background:linear-gradient(90deg,var(--accent-1),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:800;color:#071025">🔥</div>
+        <div>
+          <div style="font-weight:800">20+ глибоких прикладів</div>
+          <div class="small">Консенсус, токеноміка, патерни DEX, мости, приватність.</div>
+        </div>
+      </div>
+    </div>
+    <aside class="preview hero-card float reveal" data-delay="100">
+      <div class="window-bar">
+        <div class="dot"></div><div class="dot yellow"></div><div class="dot green"></div>
+        <div style="flex:1"></div>
+        <div class="muted">Preview</div>
+      </div>
+      <div class="code-area" id="codePreview">
+        <div class="code-line">// preview — card example</div>
+        <div class="code-line">&lt;div class="card"&gt;</div>
+        <div class="code-line">  &lt;h3&gt;DeFi Yield Pattern&lt;/h3&gt;</div>
+        <div class="code-line">  &lt;p class="small"&gt;Strategy, risk, APY bands&lt;/p&gt;</div>
+        <div class="code-line">&lt;/div&gt;</div>
+      </div>
+    </aside>
+  </section>
+
+  <section class="section" id="featured">
+    <div class="hero-card reveal" data-delay="0" style="display:flex;gap:18px;align-items:center">
+      <div style="flex:1">
+        <div class="muted" style="margin-bottom:6px">Добірка</div>
+        <h2 style="margin:0 0 6px">Відео та ресурси: Zero‑Knowledge 101</h2>
+        <p class="small muted" style="max-width:70ch">Високоякісна добірка матеріалів про ZK‑докази та їхній вплив на масштабування, приватність і програмованість. Доповіді, огляди, open‑source інструменти.</p>
+        <div class="actions" style="margin-top:10px">
+          <a class="btn-primary ripple" href="zkp.html" target="_blank" rel="noopener">Відкрити збірку</a>
+          <button class="btn-ghost ripple" id="peekCollection">Швидке прев’ю</button>
+        </div>
+      </div>
+      <div class="card float" style="min-width:280px">
+        <div class="small muted">Тема</div>
+        <div style="height:6px"></div>
+        <div style="font-weight:700">ZK proofs • STARKs • SNARKs</div>
+        <div style="height:10px"></div>
+        <div class="tag">Відео</div><div class="tag">Статті</div><div class="tag">Код</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="articles">
+    <h2>Глибокий огляд: блокчейн, криптовалюти та нові транзакційні технології</h2>
+    <p class="small muted">Нижче — великий, практичний матеріал українською мовою: від консенсусу й токеноміки до DeFi, NFT, мостів та приватності. Зі зрозумілими прикладами, короткими висновками та корисними посиланнями.</p>
+    <div style="height:12px"></div>
+
+    <div class="grid">
+      <div class="card reveal">
+        <div class="meta">Основи • Консенсус</div>
+        <h3>Як мережі досягають згоди</h3>
+        <p class="small muted">PoW vs PoS, фінальність, штрафи (slashing), стимулювання валідаторів, безпека та лівнес.</p>
+        <details style="margin-top:8px">
+          <summary>Ключові тези</summary>
+          <ul class="small muted" style="margin:8px 0 0 18px">
+            <li>PoS знижує витрати енергії, але вимагає продуманої економіки штрафів;</li>
+            <li>Фінальність — критично для UX і міжланцюгових переказів;</li>
+            <li>Sybil‑захист і децентралізація — базові властивості мережі.</li>
+          </ul>
+        </details>
+      </div>
+
+      <div class="card reveal">
+        <div class="meta">Практика • DeFi</div>
+        <h3>Програмовані фінанси: ризики, оракули, ліквідність</h3>
+        <p class="small muted">AMM‑моделі, концентрована ліквідність, позики та ліквідації, роль оракулів і дизайн кривих відсотків.</p>
+        <details style="margin-top:8px">
+          <summary>Що важливо</summary>
+          <ul class="small muted" style="margin:8px 0 0 18px">
+            <li>Impermanent loss та керування діапазонами ліквідності;</li>
+            <li>Ризики оракулів: лаг, маніпуляції, агрегування даних;</li>
+            <li>Захист позик: порогові значення, health factor, аукціони.</li>
+          </ul>
+        </details>
+      </div>
+
+      <div class="card reveal">
+        <div class="meta">Інфраструктура • Мости</div>
+        <h3>Передача активів між ланцюгами</h3>
+        <p class="small muted">Light‑клієнти, мультисиг‑мости, оптимістичні перекази та моделі безпеки. UX проти гарантій.</p>
+        <details style="margin-top:8px">
+          <summary>Рекомендації</summary>
+          <ul class="small muted" style="margin:8px 0 0 18px">
+            <li>Використовувати перевірені протоколи з прозорими інцидент‑звітами;</li>
+            <li>Розділяти ризикові та основні активи, мати ліміти переказів;</li>
+            <li>Комбінувати механізми: економічні застави + криптографічні докази.</li>
+          </ul>
+        </details>
+      </div>
+
+      <div class="card reveal">
+        <div class="meta">NFT • Власність та ідентичність</div>
+        <h3>Поза мистецтвом: кейси застосування</h3>
+        <p class="small muted">Квитки, доступ, ігрові предмети, ланцюги постачання. Роялті та стандарти ERC‑721/1155.</p>
+        <details style="margin-top:8px">
+          <summary>Практичні нотатки</summary>
+          <ul class="small muted" style="margin:8px 0 0 18px">
+            <li>Постійність даних: IPFS/Arweave, pinning‑стратегії;</li>
+            <li>Моделі роялті: на‑ланцюгові/позаланцюгові, дотримання правил;</li>
+            <li>Інтероперабельність і UX маркетплейсів.</li>
+          </ul>
+        </details>
+      </div>
+
+      <div class="card reveal">
+        <div class="meta">Приватність • ZK</div>
+        <h3>Zero‑Knowledge: масштабування та конфіденційність</h3>
+        <p class="small muted">SNARK/ STARK, докази з нульовим розголошенням, використання в L2 і приватних транзакціях.</p>
+        <details style="margin-top:8px">
+          <summary>Що читати</summary>
+          <ul class="small muted" style="margin:8px 0 0 18px">
+            <li>Вступ до ZK‑доказів і конструктів;</li>
+            <li>Інструменти: circom/snarkjs, Halo2, Plonky2;</li>
+            <li>Практичні кейси: zk‑rollups, приватні платежі.</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+
+    <div style="height:18px"></div>
+    <div class="hero-card reveal" data-delay="100">
+      <h3>Токеноміка та моделі стимулів</h3>
+      <p class="small muted">Як емісія, вестинг, байбеки, фі‑політика та програми стимулів впливають на поведінку учасників і довгострокову стійкість екосистем.</p>
+      <ul class="small muted" style="margin-left:18px">
+        <li>Справедлива дистрибуція vs стратегічні аллокації;</li>
+        <li>Губернанс токени: ризики каптура управління;</li>
+        <li>Дохідні потоки протоколів: комісії, MEV‑sharing, реалістичність APY.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="defi">
+    <h2>DeFi — програмовані фінанси</h2>
+    <p class="small muted">Композиційність, ризики, дизайн оракулів та інше. Як «money legos» змінюють фінанси.</p>
+    <div class="grid">
+      <div class="card reveal"><h3>Stablecoins & risk</h3><p class="small muted">Collateral types, liquidity management, peg stability.</p></div>
+      <div class="card reveal"><h3>Derivatives</h3><p class="small muted">Perps funding, on‑chain options, clearing.</p></div>
+      <div class="card reveal"><h3>Lending</h3><p class="small muted">Interest curves, liquidation, health factor.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="nfts">
+    <h2>NFT — власність та ідентичність</h2>
+    <p class="small muted">Поза мистецтвом: квитки, ланцюги постачання, ідентичність.</p>
+    <div class="grid">
+      <div class="card reveal"><h3>On‑chain metadata</h3><p class="small muted">IPFS/Arweave, permanence, pointers.</p></div>
+      <div class="card reveal"><h3>Gaming assets</h3><p class="small muted">Interoperability, marketplaces, royalties.</p></div>
+      <div class="card reveal"><h3>Tokengated access</h3><p class="small muted">Membership, subscriptions, governance.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="videos">
+    <h2>Відео</h2>
+    <p class="small muted">Доповіді та пояснення про консенсус, L2 і DeFi.</p>
+    <div class="grid">
+      <div class="card reveal">
+        <div class="meta">ZK Scaling</div>
+        <iframe style="width:100%;aspect-ratio:16/9;border:none;border-radius:10px" src="https://www.youtube.com/embed/LyLa7dU5tp8" title="ZK talk" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        <div style="height:8px"></div>
+        <div style="display:flex;gap:8px">
+          <button class="btn-primary watch-video" data-yt="LyLa7dU5tp8">Дивитися тут</button>
+          <a class="btn-ghost" href="https://www.youtube.com/watch?v=LyLa7dU5tp8" target="_blank" rel="noopener">Open on YouTube</a>
+        </div>
+      </div>
+      <div class="card reveal">
+        <div class="meta">DeFi Risks</div>
+        <iframe style="width:100%;aspect-ratio:16/9;border:none;border-radius:10px" src="https://www.youtube.com/embed/0G2VxhV_gXM" title="DeFi risks" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        <div style="height:8px"></div>
+        <div style="display:flex;gap:8px">
+          <button class="btn-primary watch-video" data-yt="0G2VxhV_gXM">Дивитися тут</button>
+          <a class="btn-ghost" href="https://www.youtube.com/watch?v=0G2VxhV_gXM" target="_blank" rel="noopener">Open on YouTube</a>
+        </div>
+      </div>
+      <div class="card reveal">
+        <div class="meta">NFTs</div>
+        <iframe style="width:100%;aspect-ratio:16/9;border:none;border-radius:10px" src="https://www.youtube.com/embed/8oeiOeDq_Nc" title="NFTs" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        <div style="height:8px"></div>
+        <div style="display:flex;gap:8px">
+          <button class="btn-primary watch-video" data-yt="8oeiOeDq_Nc">Дивитися тут</button>
+          <a class="btn-ghost" href="https://www.youtube.com/watch?v=8oeiOeDq_Nc" target="_blank" rel="noopener">Open on YouTube</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="resources">
+    <h2>Ресурси</h2>
+    <p class="small muted">Документація, інструменти та стартові набори.</p>
+    <div class="grid">
+      <div class="card reveal"><h3>Ethereum Docs</h3><p class="small muted">ethereum.org</p></div>
+      <div class="card reveal"><h3>Solidity</h3><p class="small muted">Docs and examples</p></div>
+      <div class="card reveal"><h3>Cryptography</h3><p class="small muted">ZK, hash functions, signatures</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div style="display:flex;gap:12px;align-items:center">
+          <div class="logo" style="width:36px;height:36px;border-radius:8px;font-weight:800">BC</div>
+          <div>
+            <div style="font-weight:700">smpblockch.dev</div>
+            <div class="small">Modern blockchain knowledge</div>
+          </div>
+        </div>
+        <div style="height:10px"></div>
+        <div class="small">Use as a template. Vanilla HTML/CSS/JS only.</div>
+      </div>
+      <div>
+        <div style="font-weight:700;margin-bottom:8px">Navigation</div>
+        <div class="small"><a href="#articles">Articles</a></div>
+        <div class="small"><a href="#videos">Videos</a></div>
+        <div class="small"><a href="#resources">Resources</a></div>
+      </div>
+      <div>
+        <div style="font-weight:700;margin-bottom:8px">Contact</div>
+        <div class="small">hello@smpblockch.dev</div>
+        <div class="small">X/Twitter: @smpblockch</div>
+      </div>
+      <div>
+        <div style="font-weight:700;margin-bottom:8px">Subscribe</div>
+        <div style="display:flex;gap:8px">
+          <input id="newsEmail" placeholder="Email" style="background:transparent;border:1px solid var(--border);padding:8px;border-radius:8px;color:var(--bright);outline:none">
+          <button class="btn-primary ripple magnet" id="subscribeBtn">Subscribe</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <div id="modalTitle" style="font-weight:700">Title</div>
+        <button class="close" id="modalClose">✕</button>
+      </div>
+      <div id="modalContent" style="color:var(--muted)">Content goes here</div>
+    </div>
+  </div>
+
+  <script>
+    // Utils
+    function scrollToTop(){ window.scrollTo({top:0,behavior:'smooth'}); }
+
+    // Header scroll effect (with rAF)
+    const header = document.getElementById('siteHeader');
+    let ticking=false;
+    window.addEventListener('scroll', ()=>{
+      if(!ticking){
+        window.requestAnimationFrame(()=>{
+          if(window.scrollY>40) header.classList.add('scrolled'); else header.classList.remove('scrolled');
+          ticking=false;
+        });
+        ticking=true;
+      }
+    });
+
+    // Watch video buttons -> open in modal with autoplay
+    document.querySelectorAll('.watch-video').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const id = btn.dataset.yt;
+        if(!id) return;
+        const embed = `https://www.youtube.com/embed/${id}?autoplay=1&rel=0&modestbranding=1`;
+        openModal('Video', `<div style="position:relative;padding-top:56.25%"><iframe src="${embed}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position:absolute;left:0;top:0;width:100%;height:100%;border:0;border-radius:10px"></iframe></div>`);
+      });
+    });
+
+    // Burger (optional expansion for mobile)
+    const menuList = document.getElementById('menuList');
+
+    // Mini search: live filter of cards
+    const miniSearch = document.getElementById('miniSearch');
+    miniSearch.addEventListener('input', ()=>{
+      const q = miniSearch.value.trim().toLowerCase();
+      document.querySelectorAll('#catalog .card').forEach(card=>{
+        const text = card.innerText.toLowerCase();
+        card.style.display = text.includes(q) ? '' : 'none';
+      });
+    });
+
+    // Buttons: scroll to sections
+    document.getElementById('openDocs').addEventListener('click', ()=>{
+      document.getElementById('articles').scrollIntoView({behavior:'smooth',block:'start'});
+    });
+    document.getElementById('openCatalog').addEventListener('click', ()=>{
+      document.getElementById('articles').scrollIntoView({behavior:'smooth',block:'start'});
+    });
+
+    // Featured preview modal
+    const peekBtn = document.getElementById('peekCollection');
+    if(peekBtn){ peekBtn.addEventListener('click', ()=>{
+      openModal('ZK Collection','<p style="color:var(--muted)">A structured overview before you jump in.</p><ul style="color:var(--muted);margin-left:18px"><li>Intro: what is a proof?</li><li>Types: SNARKs vs STARKs</li><li>Use‑cases: scaling, privacy</li><li>Dev tools and links</li></ul>');
+    }); }
+
+    // Modal logic
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const modalClose = document.getElementById('modalClose');
+    function openModal(title,contentHtml){
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalContent').innerHTML = contentHtml;
+      modalBackdrop.classList.add('show');
+      modalBackdrop.setAttribute('aria-hidden','false');
+      document.body.style.overflow='hidden';
+    }
+    function closeModal(){ modalBackdrop.classList.remove('show'); modalBackdrop.setAttribute('aria-hidden','true'); document.body.style.overflow=''; }
+    modalClose.addEventListener('click', closeModal);
+    modalBackdrop.addEventListener('click', (e)=>{ if(e.target===modalBackdrop) closeModal(); });
+    // Close video when modal closes
+    function stopVideo(){
+      const c = document.getElementById('modalContent');
+      if(!c) return;
+      c.querySelectorAll('iframe').forEach(f=>{ f.src = f.src; });
+    }
+    const origClose = closeModal;
+    closeModal = function(){ origClose(); stopVideo(); }
+
+    // Open details from cards
+    document.querySelectorAll('.openDetail').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const title = btn.dataset.title || 'Detail';
+        const desc = btn.dataset.desc || '';
+        openModal(title, '<p style="color:var(--muted)">'+desc+'</p><div style="height:12px"></div><pre style="background:rgba(255,255,255,0.03);padding:12px;border-radius:8px;color:var(--bright);max-height:240px;overflow:auto">/* code snippet */\n&lt;button class="neon"&gt;Click&lt;/button&gt;</pre>');
+      });
+    });
+
+    // Demo buttons
+    document.querySelectorAll('.demo-btn').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const demo = btn.dataset.demo;
+        if(demo==='neon'){
+          openModal('Neon Button','<p style="color:var(--muted)">Press to see action.</p><div style="height:12px"></div><button class="btn-primary" onclick="alert(\'Clicked!\')">Neon action</button>');
+        } else if(demo==='grid'){
+          openModal('Grid Demo','<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"><div style="background:#0b0c10;padding:12px;border-radius:8px">Item1</div><div style="background:#0b0c10;padding:12px;border-radius:8px">Item2</div><div style="background:#0b0c10;padding:12px;border-radius:8px">Item3</div></div>');
+        } else if(demo==='search'){
+          openModal('Search Demo','<p style="color:var(--muted)">Local search demo (type below)</p><input id="demoSearch" placeholder="Type..." style="width:100%;padding:10px;border-radius:8px;background:transparent;border:1px solid var(--border);color:var(--bright)" /><div id="demoResults" style="margin-top:12px;color:var(--muted)"></div>');
+          setTimeout(()=>{
+            const ds = document.getElementById('demoSearch');
+            ds.addEventListener('input', ()=>{
+              const q = ds.value.trim().toLowerCase();
+              document.getElementById('demoResults').textContent = q ? 'Fake results: ' + (Math.floor(Math.random()*10)+1) : '';
+            });
+          },50);
+        } else if(demo==='table'){
+          openModal('Table Demo','<table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left;padding:8px;border-bottom:1px solid var(--border)">Name</th><th style="text-align:left;padding:8px;border-bottom:1px solid var(--border)">Status</th></tr></thead><tbody><tr><td style="padding:8px">Alice</td><td style="padding:8px">Active</td></tr><tr><td style="padding:8px">Bob</td><td style="padding:8px">Idle</td></tr></tbody></table>');
+        } else {
+          openModal('Demo','Demo content');
+        }
+      });
+    });
+
+    // Filters
+    document.querySelectorAll('.filter-btn').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        document.querySelectorAll('#catalog .card').forEach(card=>{
+          if(f==='all') card.style.display=''; else card.style.display = (card.dataset.type===f) ? '' : 'none';
+        });
+      });
+    });
+
+    // Load more (safe guard if button exists)
+    const loadMore = document.getElementById('loadMore');
+    if(loadMore){
+      loadMore.addEventListener('click', ()=>{
+        const catalog = document.getElementById('catalog');
+        if(!catalog) return;
+        for(let i=0;i<6;i++){
+          const t = ['consensus','defi','nft','infra','privacy'][Math.floor(Math.random()*5)];
+          const el = document.createElement('article');
+          el.className = 'card reveal';
+          el.dataset.type = t; el.tabIndex = 0;
+          el.innerHTML = `<div class="meta">Auto • Demo</div><h3>Generated ${Math.floor(Math.random()*999)}</h3><p class="small muted">Auto-generated card for ${t}</p><div style="height:10px"></div><div class="tag">${t}</div><div style="height:10px"></div><div style="display:flex;gap:8px"><button class="btn-primary demo-btn" data-demo="neon">Example</button><button class="btn-ghost openDetail" data-title="Auto" data-desc="Generated">Details</button></div>`;
+          catalog.appendChild(el);
+        }
+        setTimeout(bindDynamicButtons, 50);
+        window.dispatchEvent(new Event('scroll'));
+      });
+    }
+
+    function bindDynamicButtons(){
+      document.querySelectorAll('.openDetail').forEach(btn=>{
+        if(!btn.dataset.bound){ btn.dataset.bound='1'; btn.addEventListener('click',()=> openModal('Detail','<p style="color:var(--muted)">Generated detail</p>')); }
+      });
+      document.querySelectorAll('.demo-btn').forEach(btn=>{
+        if(!btn.dataset.bound){ btn.dataset.bound='1'; btn.addEventListener('click',()=> openModal('Demo','<p style="color:var(--muted)">Generated demo</p>')); }
+      });
+    }
+    bindDynamicButtons();
+
+    // Subscribe
+    document.getElementById('subscribeBtn').addEventListener('click', ()=>{
+      const email = document.getElementById('newsEmail').value.trim();
+      if(!email.includes('@')) return alert('Enter a valid email');
+      openModal('Thanks!','<p style="color:var(--muted)">Subscribed: '+email+'</p>');
+    });
+
+    // Scroll reveal IO
+    const revealEls = document.querySelectorAll('.reveal');
+    const ro = new IntersectionObserver((entries)=>{
+      entries.forEach(ent=>{
+        if(ent.isIntersecting){ const el = ent.target; const d = el.dataset.delay ? parseInt(el.dataset.delay) : 0; setTimeout(()=> el.classList.add('show'), d); ro.unobserve(el); }
+      });
+    }, {threshold:0.12});
+    revealEls.forEach(el=>ro.observe(el));
+    // Ensure above-the-fold elements are visible immediately
+    function showVisible(){
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      revealEls.forEach(el=>{
+        const r = el.getBoundingClientRect();
+        if(r.top < vh*0.9) el.classList.add('show');
+      });
+    }
+    showVisible();
+    window.addEventListener('resize', showVisible);
+
+    // Background parallax + particles
+    const bg = document.getElementById('bgCanvas');
+    const ctx = bg.getContext('2d');
+    let W,H,DPR=Math.min(window.devicePixelRatio||1,2); let particles=[];
+    function resize(){ W=bg.clientWidth; H=bg.clientHeight; bg.width=Math.floor(W*DPR); bg.height=Math.floor(H*DPR); ctx.setTransform(DPR,0,0,DPR,0,0); }
+    window.addEventListener('resize', resize); resize();
+    function initParticles(){ const N=50; particles = Array.from({length:N},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-0.5)*0.3,vy:(Math.random()-0.5)*0.3,r:0.8+Math.random()*1.6})); }
+    initParticles();
+    function step(){ ctx.clearRect(0,0,W,H); for(let i=0;i<particles.length;i++){ const p=particles[i]; p.x+=p.vx; p.y+=p.vy; if(p.x<0||p.x>W) p.vx*=-1; if(p.y<0||p.y>H) p.vy*=-1; ctx.fillStyle='rgba(167,139,250,0.35)'; ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill(); for(let j=i+1;j<particles.length;j++){ const q=particles[j]; const dx=p.x-q.x, dy=p.y-q.y, d2=dx*dx+dy*dy; if(d2<120*120){ const a=1-d2/(120*120); ctx.strokeStyle=`rgba(34,211,238,${a*0.15})`; ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.stroke(); } } }
+      requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+
+    // Ripple + magnetic hover + tilt
+    function addRipple(e){ const el=e.currentTarget; const r=el.getBoundingClientRect(); el.style.setProperty('--rx',(e.clientX-r.left)+'px'); el.style.setProperty('--ry',(e.clientY-r.top)+'px'); el.classList.remove('active'); void el.offsetWidth; el.classList.add('active'); }
+    document.querySelectorAll('.btn-primary, .btn-ghost, .cta').forEach(b=>{ b.classList.add('ripple'); b.addEventListener('pointerdown', addRipple); });
+    // Disable magnetic hover per request; keep ripple only
+    document.querySelectorAll('.card').forEach(card=>{ card.addEventListener('mousemove',(e)=>{ const r=card.getBoundingClientRect(); const dx=(e.clientX-(r.left+r.width/2))/r.width; const dy=(e.clientY-(r.top+r.height/2))/r.height; card.style.transform=`rotateX(${(-dy*4).toFixed(2)}deg) rotateY(${(dx*6).toFixed(2)}deg) translateY(-4px)`; }); card.addEventListener('mouseleave',()=>{ card.style.transform=''; }); });
+  </script>
+</body>
+</html>

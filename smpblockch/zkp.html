@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>smpblockch.dev — ZK Collection</title>
+  <meta name="description" content="Curated zero‑knowledge resources: videos, articles, tools."/>
+  <style>
+    :root{--bg:#07090e;--border:rgba(255,255,255,.06);--muted:#9aa3b2;--bright:#e6f0ff;--accent-1:#22d3ee;--accent-2:#a78bfa;--maxw:1100px}
+    body{margin:0;background:var(--bg);color:var(--bright);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial}
+    .top{position:sticky;top:0;z-index:10;backdrop-filter:blur(8px);background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));border-bottom:1px solid var(--border)}
+    .wrap{max-width:var(--maxw);margin:0 auto;padding:20px}
+    .badge{display:inline-block;padding:6px 10px;border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,.02);color:var(--muted);font-size:.85rem}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.015));border:1px solid var(--border);border-radius:12px;padding:14px}
+    iframe{width:100%;aspect-ratio:16/9;border:none;border-radius:10px}
+    @media (max-width:860px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+      <a href="index.html" style="color:var(--bright);text-decoration:none">← Back to main</a>
+      <span class="badge">ZK • Collection</span>
+    </div>
+  </div>
+  <main class="wrap">
+    <h1 style="margin:12px 0">Zero‑Knowledge 101</h1>
+    <p class="muted">Selected high‑signal resources to get you up to speed.</p>
+
+    <section>
+      <h2>Videos</h2>
+      <div class="grid">
+        <div class="card"><iframe src="https://www.youtube.com/embed/5v3zQ4KWeSg" title="ZK 101" allowfullscreen></iframe></div>
+        <div class="card"><iframe src="https://www.youtube.com/embed/dw6Z6iYJkKI" title="SNARKs vs STARKs" allowfullscreen></iframe></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Articles & Tools</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Primer</h3>
+          <ul class="muted">
+            <li>What is a zero‑knowledge proof?</li>
+            <li>Interactive vs non‑interactive</li>
+            <li>Common constructions</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Tools</h3>
+          <ul class="muted">
+            <li>circom / snarkjs</li>
+            <li>zkSync / StarkNet docs</li>
+            <li>Halo2 / Plonky2</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
